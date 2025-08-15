@@ -7,11 +7,21 @@ interface Cat {
   url: string;
   height: number;
   width: number;
+  clicked?: boolean;
 }
 
 function App() {
   const API_URL = "https://api.thecatapi.com/v1/images/search?limit=10&mime_types=png,jpg";
   const [ cats, setCats ] = useState<Cat[]>([]);
+
+  const clickCard = (index: number) => {
+    console.log(index + " was clicked");
+    if (cats[index].clicked ?? false) {
+      console.log("oh no you clicked on a dupe");
+    } else {
+      cats[index].clicked = true;
+    }
+  }
 
   useEffect(() => {
     fetch(API_URL)
@@ -38,7 +48,7 @@ function App() {
       
       <div className="card-container">
         { cats.map((item: Cat, index: number) => (
-          <Card imgSrc={item.url} key={index} />
+          <Card imgSrc={item.url} key={index} onClick={() => clickCard(index)} />
         )) }
       </div>
     </>

@@ -1,10 +1,11 @@
 interface CardProps {
   imgSrc: string;
+  onClick: () => void;
 }
 
-function Card({ imgSrc }: CardProps) {
+function Card({ imgSrc, onClick }: CardProps) {
   return (
-    <div className="card">
+    <div className="card" onClick={onClick} >
       <div className="card-content">
         <img src={imgSrc} draggable="false" />
       </div>
