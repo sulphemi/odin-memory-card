@@ -35,10 +35,12 @@ function App() {
       { cats.length === 0 &&
         <p>Loading your cats...</p>
       }
-
-      { cats.map((item: Cat, index: number) => (
-        <Card imgSrc={item.url} key={index} />
-      )) }
+      
+      <div className="card-container">
+        { cats.map((item: Cat, index: number) => (
+          <Card imgSrc={item.url} key={index} />
+        )) }
+      </div>
     </>
   );
 }
