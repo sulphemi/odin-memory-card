@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import Card from "./components/Card.tsx"
 import "./styles/style.css"
 
+const API_URL = "https://api.thecatapi.com/v1/images/search?limit=10&mime_types=png,jpg";
+
 interface Cat {
   id: string;
   url: string;
@@ -23,7 +25,6 @@ function shuffle<T>(arr: T[]) {
 
 
 function App() {
-  const API_URL = "https://api.thecatapi.com/v1/images/search?limit=10&mime_types=png,jpg";
   const [ cats, setCats ] = useState<Cat[]>([]);
   const [ score, setScore ] = useState(0);
   const [ highScore, setHighScore ] = useState(0);
@@ -63,11 +64,23 @@ function App() {
       clicked: true,
     }
 
-    shuffle(newCats);
-    setCats(newCats);
+    let allDone = true;
+    for (const cat of newCats) {
+      if (!cat.clicked) {
+        allDone = false;
+        break;
+      }
+    }
+
+    if (allDone) {
+      getCats();
+    } else {
+      shuffle(newCats);
+      setCats(newCats);
+    }
   }
 
-  useEffect(() => {
+  const getCats = () => {
     fetch(API_URL)
       .then((response) => {
         if (!response.ok) {
@@ -81,7 +94,9 @@ function App() {
       .catch((e) => {
         console.error(e);
       })
-  }, []);
+  }
+
+  useEffect(getCats, []);
 
   return (
     <>
@@ -110,8 +125,11 @@ function App() {
           </div>
         }
         { cats.map((item: Cat, index: number) => (
-          <div className={gameEnd && cats[index].clicked && "card-wrong"}>
-            <Card imgSrc={item.url} key={index}
+          <div 
+            className={(gameEnd && cats[index].clicked) ? "card-wrong" : ""}
+            key={index}
+          >
+            <Card imgSrc={item.url}
               onClick={() => clickCard(index)} />
           </div>
         )) }
