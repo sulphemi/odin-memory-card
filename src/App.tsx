@@ -9,7 +9,7 @@ interface Cat {
 }
 
 function App() {
-  const API_URL = "https://api.thecatapi.com/v1/images/search?limit=10";
+  const API_URL = "https://api.thecatapi.com/v1/images/search?limit=10&mime_types=png,jpg";
   const [ cats, setCats ] = useState<Cat[]>([]);
 
   useEffect(() => {
