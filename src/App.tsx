@@ -17,13 +17,17 @@ function randInt(min: number, max: number) {
 function App() {
   const API_URL = "https://api.thecatapi.com/v1/images/search?limit=10&mime_types=png,jpg";
   const [ cats, setCats ] = useState<Cat[]>([]);
+  const [ score, setScore ] = useState(0);
+  const [ highScore, setHighScore ] = useState(0);
 
   const clickCard = (index: number) => {
     console.log(index + " was clicked");
     if (cats[index].clicked ?? false) {
-      console.log("oh no you clicked on a dupe");
+      setScore(0);
     } else {
       cats[index].clicked = true;
+      setScore(score + 1);
+      setHighScore(Math.max(highScore, score + 1));
     }
     shuffleCards();
   }
@@ -61,6 +65,8 @@ function App() {
         <p>Loading your cats...</p>
       }
       
+      <p>Your score is {score}</p>
+      <p>High score: {highScore}</p>
       <div className="card-container">
         { cats.map((item: Cat, index: number) => (
           <Card imgSrc={item.url} key={index} onClick={() => clickCard(index)} />
