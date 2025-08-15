@@ -10,6 +10,10 @@ interface Cat {
   clicked?: boolean;
 }
 
+function randInt(min: number, max: number) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 function App() {
   const API_URL = "https://api.thecatapi.com/v1/images/search?limit=10&mime_types=png,jpg";
   const [ cats, setCats ] = useState<Cat[]>([]);
@@ -21,6 +25,17 @@ function App() {
     } else {
       cats[index].clicked = true;
     }
+    shuffleCards();
+  }
+
+  const shuffleCards = () => {
+    const newCats = [ ...cats ];
+    for (let i = 0; i < newCats.length; i++) {
+      const j = randInt(i, newCats.length - 1);
+      [newCats[i], newCats[j]] = [newCats[j], newCats[i]];
+    }
+  
+    setCats(newCats);
   }
 
   useEffect(() => {
