@@ -27,8 +27,10 @@ function App() {
   const [ cats, setCats ] = useState<Cat[]>([]);
   const [ score, setScore ] = useState(0);
   const [ highScore, setHighScore ] = useState(0);
+  const [ gameEnd, setGameEnd ] = useState(false);
 
   const clickCard = (index: number) => {
+    if (gameEnd) return;
     if (cats[index].clicked ?? false) {
       setScore(0);
       badClick();
@@ -39,7 +41,7 @@ function App() {
     }
   }
 
-  const badClick = () => {
+  const resetGame = () => {
     const newCats = [ ...cats ];
     for (const cat of newCats) {
       cat.clicked = false;
@@ -47,6 +49,11 @@ function App() {
 
     shuffle(newCats);
     setCats(newCats);
+    setGameEnd(false);
+  }
+
+  const badClick = () => {
+    setGameEnd(true);
   }
 
   const goodClick = (index: number) => {
@@ -69,7 +76,6 @@ function App() {
         return response.json();
       })
       .then((data) => {
-        console.log(data);
         setCats(data);
       })
       .catch((e) => {
@@ -85,9 +91,15 @@ function App() {
       
       <p>Your score is {score}</p>
       <p>High score: {highScore}</p>
+      <button onClick={resetGame}>
+        Reset Game
+      </button>
       <div className="card-container">
         { cats.map((item: Cat, index: number) => (
-          <Card imgSrc={item.url} key={index} onClick={() => clickCard(index)} />
+          <div className={gameEnd && cats[index].clicked && "card-wrong"}>
+            <Card imgSrc={item.url} key={index}
+              onClick={() => clickCard(index)} />
+          </div>
         )) }
       </div>
     </>
