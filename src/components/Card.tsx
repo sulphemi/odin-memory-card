@@ -4,7 +4,11 @@ interface CardProps {
 
 function Card({ imgSrc }: CardProps) {
   return (
-    <img src={imgSrc} />
+    <div className="card">
+      <div className="card-content">
+        <img src={imgSrc} />
+      </div>
+    </div>
   );
 }
 

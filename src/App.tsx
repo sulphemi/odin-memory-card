@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Card from "./components/Card.tsx"
+import "./styles/style.css"
 
 interface Cat {
   id: string;
