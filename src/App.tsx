@@ -85,16 +85,30 @@ function App() {
 
   return (
     <>
-      { cats.length === 0 &&
-        <p>Loading your cats...</p>
-      }
-      
-      <p>Your score is {score}</p>
-      <p>High score: {highScore}</p>
-      <button onClick={resetGame}>
-        Reset Game
-      </button>
+      <div id="title-module">
+        <h1>That memory card game from Odin Project</h1>
+        <h2>Rules</h2>
+        <p>Don't click on the same image twice</p>
+        <p>Something like that</p>
+      </div>
+      <div id="top-bar">
+        <div id="score-display" className="top-bar-module">
+          <p>Your score is {score}</p>
+          <p>High score: {highScore}</p>
+        </div>
+        <div className="top-bar-module">
+          <button onClick={resetGame}>
+            Reset Game
+          </button>
+        </div>
+      </div>
       <div className="card-container">
+        { cats.length === 0 &&
+          <div className="loading-message">
+            <h2>Please hang tight!</h2>
+            <p>Loading your cats...</p>
+          </div>
+        }
         { cats.map((item: Cat, index: number) => (
           <div className={gameEnd && cats[index].clicked && "card-wrong"}>
             <Card imgSrc={item.url} key={index}
