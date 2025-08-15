@@ -14,6 +14,14 @@ function randInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+function shuffle<T>(arr: T[]) {
+  for (let i = 0; i < arr.length; i++) {
+    const j = randInt(i, arr.length - 1);
+    [ arr[i], arr[j] ] = [ arr[j], arr[i] ];
+  }
+}
+
+
 function App() {
   const API_URL = "https://api.thecatapi.com/v1/images/search?limit=10&mime_types=png,jpg";
   const [ cats, setCats ] = useState<Cat[]>([]);
@@ -21,24 +29,34 @@ function App() {
   const [ highScore, setHighScore ] = useState(0);
 
   const clickCard = (index: number) => {
-    console.log(index + " was clicked");
     if (cats[index].clicked ?? false) {
       setScore(0);
+      badClick();
     } else {
-      cats[index].clicked = true;
       setScore(score + 1);
       setHighScore(Math.max(highScore, score + 1));
+      goodClick(index);
     }
-    shuffleCards();
   }
 
-  const shuffleCards = () => {
+  const badClick = () => {
     const newCats = [ ...cats ];
-    for (let i = 0; i < newCats.length; i++) {
-      const j = randInt(i, newCats.length - 1);
-      [newCats[i], newCats[j]] = [newCats[j], newCats[i]];
+    for (const cat of newCats) {
+      cat.clicked = false;
     }
-  
+
+    shuffle(newCats);
+    setCats(newCats);
+  }
+
+  const goodClick = (index: number) => {
+    const newCats = [ ...cats ];
+    newCats[index] = {
+      ...newCats[index],
+      clicked: true,
+    }
+
+    shuffle(newCats);
     setCats(newCats);
   }
 
